@@ -33,7 +33,7 @@
 
   async function draw(canvas, rec) {
     await fonts();
-    const [pic, tv] = await Promise.all([art(), load("tinkervis.png?v=fly")]);
+    const [pic, tv] = await Promise.all([art(), load("tinkervis.png?v=fly2")]);
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
     const n = Number(rec.no), contrib = rec.type === "contrib", founder = !contrib && n === 0;
@@ -58,7 +58,7 @@
     if (pic) { const w = 286, h = (pic.height / pic.width) * w; ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, cx - w / 2, cy + 180 - h, w, h); }
     sparkle(ctx, 722, 392, 22, C.leaf2); sparkle(ctx, 1030, 600, 11, C.leaf2); sparkle(ctx, 700, 620, 10, "#e8a87c");
     // 팅커비스: 두근이 오른쪽 위에 떠 있다
-    if (tv) { const tw = 132, th = (tv.height / tv.width) * tw; ctx.drawImage(tv, 1068 - tw, 392 - th, tw, th); }
+    if (tv) { const tw = 100, th = (tv.height / tv.width) * tw; ctx.drawImage(tv, 652, 332, tw, th); }   // 두근이 왼쪽 머리 옆, 위쪽 높이를 맞춘다
     // 순서
     const gap = 20, bw = (R - X - gap) / 2;
     const sido = rec.sido || "";

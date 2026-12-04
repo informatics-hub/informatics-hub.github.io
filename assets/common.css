@@ -1,0 +1,72 @@
+/* 함께 자라기 커뮤니티 공통 머리글·바닥글·색.
+   루트(/), 수업자료(/hub/), 학사일정·커뮤니티 학교 지도(/school-calendar/)가 모두 이 파일을 불러온다.
+   색: 두근이(씨앗과 새싹)에서 가져온 미색·연두·짙은 초록. 링크는 파랑. */
+:root{
+  --cc-cream:#faf7ef;--cc-leaf:#e1edc9;--cc-leaf-2:#a9cd7d;--cc-green:#17432e;--cc-green-2:#215c40;--cc-green-p:#eef5e6;
+  --cc-ink:#19271f;--cc-sub:#516157;--cc-faint:#8a978e;--cc-line:#dce3dd;--cc-bg:#f8faf8;--cc-link:#245bc1;
+  --cc-seed:#d99a72;
+}
+.ch-top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(10px);-webkit-backdrop-filter:saturate(1.6) blur(10px);
+  border-bottom:1px solid var(--cc-line);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.ch-in{max-width:1180px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
+.ch-brand{display:inline-flex;align-items:center;gap:8px;color:var(--cc-ink);font-weight:800;letter-spacing:-.02em;font-size:1.02rem;text-decoration:none;white-space:nowrap;margin-right:auto}
+.ch-brand:hover{color:var(--cc-green)}
+.ch-brand img{width:28px;height:34px;object-fit:contain;transition:transform .25s}
+.ch-brand:hover img{transform:rotate(-8deg) translateY(-1px)}
+.ch-brand em{font-style:normal;font-weight:600;color:var(--cc-sub);margin-left:3px}
+.ch-nav{display:flex;align-items:center;gap:2px}
+.ch-nav a{position:relative;padding:8px 11px;border-radius:9px;color:var(--cc-sub);font-size:.93rem;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.ch-nav a:hover{background:#f1f4f1;color:var(--cc-ink)}
+.ch-nav a[aria-current="page"]{color:var(--cc-green);font-weight:700}
+.ch-nav a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:var(--cc-green)}
+.ch-nav .ch-agent{margin-left:6px;border:1px solid var(--cc-line);background:#fff;color:var(--cc-ink)}
+.ch-nav .ch-agent::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cc-leaf-2);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px var(--cc-green-p)}
+.ch-nav .ch-agent:hover{border-color:var(--cc-leaf-2);background:var(--cc-green-p)}
+.ch-nav .ch-agent[aria-current="page"]{border-color:var(--cc-green)}
+.ch-nav .ch-agent[aria-current="page"]::after{display:none}
+.ch-join{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:10px;background:var(--cc-green);color:#fff!important;font-weight:700;font-size:.9rem;
+  text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(23,67,46,.25);transition:background .15s,transform .15s}
+.ch-join:hover{background:var(--cc-green-2);transform:translateY(-1px)}
+.ch-join b{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cc-leaf)}
+.ch-menu{display:none;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--cc-line);background:#fff;color:var(--cc-ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+@media (max-width:920px){
+  .ch-in{gap:8px;padding:0 14px;height:56px}
+  .ch-menu{display:inline-flex;align-items:center}
+  .ch-nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px 12px 14px;background:#fff;border-bottom:1px solid var(--cc-line);box-shadow:0 12px 24px -12px rgba(20,40,30,.25)}
+  .ch-top.open .ch-nav{display:flex}
+  .ch-nav a{padding:12px 12px;font-size:1rem}
+  .ch-nav a[aria-current="page"]{background:var(--cc-green-p)}
+  .ch-nav a[aria-current="page"]::after{display:none}
+  .ch-nav .ch-agent{margin:6px 0 0}
+}
+@media (max-width:420px){
+  .ch-brand em{display:none}
+  .ch-join{padding:0 12px}
+}
+.ch-foot{margin-top:56px;border-top:1px solid var(--cc-line);background:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.ch-foot .ch-in{height:auto;padding:26px 20px 34px;flex-wrap:wrap;align-items:flex-start;gap:10px 28px;color:var(--cc-sub);font-size:.86rem}
+.ch-foot b{color:var(--cc-ink)}
+.ch-foot .ch-fl{display:flex;flex-direction:column;gap:3px;margin-right:auto}
+.ch-foot .ch-fr{display:flex;gap:6px 16px;flex-wrap:wrap}
+.ch-foot a{color:var(--cc-sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--cc-line)}
+.ch-foot a:hover{color:var(--cc-green)}
+
+/* 가입 축하 카드 창 (card.js) */
+.wc-wrap{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+.wc-wrap[hidden]{display:none}
+.wc-dim{position:absolute;inset:0;background:rgba(18,32,24,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.wc-panel{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 60px -20px rgba(10,30,20,.5);animation:wc-in .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes wc-in{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.wc-panel .wc-img{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#faf7ef;border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -12px rgba(23,67,46,.35)}
+.wc-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--cc-ink);font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.wc-head{margin:2px 4px 12px}
+.wc-head h2{margin:0;font-size:1.15rem;letter-spacing:-.02em;color:var(--cc-ink)}
+.wc-head p{margin:3px 0 0;color:var(--cc-sub);font-size:.88rem}
+.wc-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.wc-act button,.wc-act a{height:46px;border-radius:12px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.wc-act .wc-save{background:var(--cc-green);color:#fff;border:0}
+.wc-act .wc-save:hover{background:var(--cc-green-2)}
+.wc-act .wc-share{background:#fff;color:var(--cc-ink);border:1px solid var(--cc-line)}
+.wc-act .wc-share:hover{border-color:var(--cc-leaf-2);background:var(--cc-green-p)}
+.wc-note{margin:12px 4px 2px;font-size:.84rem;color:var(--cc-sub);line-height:1.6}
+.wc-note b{color:var(--cc-green);font-variant-numeric:tabular-nums}

@@ -11,12 +11,9 @@
   const dot = (s) => String(s || "").replaceAll("-", ".");
   const here = document.currentScript ? new URL(".", document.currentScript.src).href : "/assets/";
 
-  let img = null;
-  function art() {
-    if (img) return img;
-    img = new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = here + "dugeun.png"; });
-    return img;
-  }
+  const imgs = {};
+  const load = (name) => (imgs[name] ||= new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = here + name; }));
+  const art = () => load("dugeun.png");
   async function fonts() {
     if (!document.fonts) return;
     try { await Promise.all([800, 750, 700, 600, 500].map((w) => document.fonts.load(f(w, 40), "가입축하No.0123"))); } catch (e) { /* 기본 글꼴로 그린다 */ }
@@ -36,7 +33,7 @@
 
   async function draw(canvas, rec) {
     await fonts();
-    const pic = await art();
+    const [pic, tv] = await Promise.all([art(), load("tinkervis.svg")]);
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
     const n = Number(rec.no), founder = n === 0;
@@ -59,7 +56,9 @@
     ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.arc(cx, cy, 150, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     ctx.fillStyle = "rgba(23,67,46,.10)"; ctx.beginPath(); ctx.ellipse(cx, cy + 176, 104, 16, 0, 0, Math.PI * 2); ctx.fill();
     if (pic) { const w = 286, h = (pic.height / pic.width) * w; ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, cx - w / 2, cy + 180 - h, w, h); }
-    sparkle(ctx, 722, 392, 22, C.leaf2); sparkle(ctx, 1014, 352, 15, "#e8a87c"); sparkle(ctx, 1030, 600, 11, C.leaf2); sparkle(ctx, 700, 620, 10, "#e8a87c");
+    sparkle(ctx, 722, 392, 22, C.leaf2); sparkle(ctx, 1030, 600, 11, C.leaf2); sparkle(ctx, 700, 620, 10, "#e8a87c");
+    // 팅커비스: 두근이 오른쪽 위에 떠 있다
+    if (tv) ctx.drawImage(tv, 916, 250, 150, 150);
     // 순서
     const gap = 20, bw = (R - X - gap) / 2;
     const sido = rec.sido || "";
@@ -94,7 +93,8 @@
       <button class="wc-x" type="button" aria-label="닫기">✕</button>
       <div class="wc-head"><h2 id="wcTitle"></h2><p></p></div>
       <img class="wc-img" alt="">
-      <div class="wc-act"><button type="button" class="wc-save">이미지 저장</button><button type="button" class="wc-share">공유하기</button></div>
+      <div class="wc-act"><button type="button" class="wc-save" disabled>카드를 그리는 중입니다</button><button type="button" class="wc-share" disabled>공유하기</button></div>
+      <a class="wc-open" target="_blank" rel="noopener" hidden>새 창에서 이미지 열기</a>
       <p class="wc-note"></p></div>`;
     document.body.appendChild(box);
     const close = () => { box.hidden = true; document.documentElement.style.overflow = ""; };
@@ -107,27 +107,38 @@
     const el = shell(), no = String(rec.no).padStart(4, "0"), founder = Number(rec.no) === 0;
     el.querySelector("#wcTitle").textContent = opts.fresh ? (founder ? "커뮤니티를 열었습니다" : "가입을 축하합니다") : "내 가입 카드";
     el.querySelector(".wc-head p").textContent = opts.fresh ? "이 카드를 저장해서 다른 선생님께 자랑해 주세요." : "언제든 다시 저장하고 공유할 수 있습니다.";
-    el.querySelector(".wc-note").innerHTML = `등록 내용을 고칠 때 필요한 가입 번호는 <b>${no}</b>입니다. 카드를 저장해 두면 번호를 잊지 않습니다. 휴대폰에서는 카드를 길게 눌러 사진에 저장할 수 있습니다.`;
+    el.querySelector(".wc-note").innerHTML = `등록 내용을 고칠 때 필요한 가입 번호는 <b>${no}</b>입니다. 카드를 저장해 두면 번호를 잊지 않습니다.`;
     const im = el.querySelector(".wc-img");
     im.alt = founder ? `함께 자라기 커뮤니티 가입 번호 ${no}, 커뮤니티의 시작` : `함께 자라기 커뮤니티 가입 번호 ${no}, ${rec.sido}에서 ${ord(rec.sidoRank)}, 전국 ${KIND[rec.kind] || ""} 선생님 중 ${ord(rec.kindRank)}`;
     im.removeAttribute("src");
     el.hidden = false; document.documentElement.style.overflow = "hidden";
+    const save = el.querySelector(".wc-save"), share = el.querySelector(".wc-share"), openA = el.querySelector(".wc-open");
+    save.disabled = share.disabled = true; save.textContent = "카드를 그리는 중입니다"; share.textContent = "공유하기"; openA.hidden = true;
     const cv = await draw(document.createElement("canvas"), rec);
     im.src = cv.toDataURL("image/png");
     const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
     const name = `함께자라기-No${no}.png`;
     const file = new File([blob], name, { type: "image/png" });
-    el.querySelector(".wc-save").onclick = () => {
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const url = URL.createObjectURL(blob);
+    // 아이폰·아이패드는 파일 내려받기가 사진 앱으로 가지 않으므로 공유 창의 '이미지 저장'을 사용한다
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const canFile = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    const done = (b, t) => { const o = b.textContent; b.textContent = t; b.classList.add("ok"); setTimeout(() => { b.textContent = o; b.classList.remove("ok"); }, 2400); };
+    save.textContent = ios && canFile ? "사진 앱에 저장" : "이미지로 저장";
+    save.disabled = share.disabled = false;
+    openA.href = url; openA.hidden = false;
+    save.onclick = async () => {
+      if (ios && canFile) { try { await navigator.share({ files: [file] }); } catch (e) { /* 닫음 */ } return; }
+      const a = document.createElement("a"); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      done(save, "저장했습니다");
     };
-    const share = el.querySelector(".wc-share");
-    const text = "AI 에이전트와 함께하는 정보 선생님 커뮤니티, 함께 자라기에 함께했습니다. https://informatic-hub.github.io";
+    const text = "AI 에이전트와 함께하는 정보 선생님 오픈소스 커뮤니티, 함께 자라기에 함께했습니다. https://informatic-hub.github.io";
     share.onclick = async () => {
       try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text });
+        if (canFile) await navigator.share({ files: [file], text });
         else if (navigator.share) await navigator.share({ title: "함께 자라기 커뮤니티", text });
-        else { await navigator.clipboard.writeText(text); share.textContent = "소개 문구를 복사했습니다"; }
+        else { await navigator.clipboard.writeText(text); done(share, "소개 문구를 복사했습니다"); }
       } catch (e) { /* 공유를 닫은 경우 */ }
     };
     el.querySelector(".wc-x").focus();

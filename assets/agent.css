@@ -4,7 +4,7 @@
 .a-dugeun{position:absolute;right:0;top:34px;width:84px;height:auto;filter:drop-shadow(0 10px 10px rgba(23,67,46,.15))}
 .a-hero h1{margin:14px 100px 10px 0;font-size:2.3rem;line-height:1.2;letter-spacing:-.045em;font-weight:850;word-break:keep-all}
 .a-hero>p{margin:0 0 22px;color:var(--cc-sub);font-size:1.02rem;line-height:1.7;word-break:keep-all}
-.a-box{background:var(--cc-green);border-radius:20px;padding:20px;box-shadow:0 18px 40px -22px rgba(23,67,46,.7)}
+.a-box{background:linear-gradient(135deg,#17703f 0%,#1d8049 60%,#23874f 100%);border-radius:20px;padding:20px;box-shadow:0 18px 40px -22px rgba(26,116,68,.9)}
 .a-box pre{margin:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;color:#f2f7ee;
   white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:1rem;line-height:1.75;user-select:all}
 .a-btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
@@ -45,3 +45,14 @@
   .a-where{grid-template-columns:1fr}
   .a-box{padding:14px}
 }
+
+.a-tv{position:absolute;right:-18px;top:14px;width:46px;height:auto;animation:a-fly 4.4s ease-in-out infinite}
+@keyframes a-fly{50%{transform:translate(-5px,-8px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.a-tv{animation:none}}
+.a-lead{margin:-4px 0 14px;color:var(--cc-sub);line-height:1.7;word-break:keep-all}
+.a-gb{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.a-gb-how{background:#fff;border:1px solid var(--cc-line);border-radius:14px;padding:14px 16px}
+.a-gb-how pre{margin:8px 0 10px;white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:.9rem;line-height:1.65;background:var(--cc-sun-p);border:1px solid #f6e7a8;border-radius:10px;padding:10px 12px;color:var(--cc-ink)}
+.a-gb-how ul{margin:0;padding-left:18px;color:var(--cc-sub);font-size:.88rem;line-height:1.65}
+.a-gb-how code{font-size:.85em;background:var(--cc-green-p);padding:1px 5px;border-radius:5px}
+@media (max-width:720px){.a-gb{grid-template-columns:1fr}.a-tv{right:-6px;width:36px}}

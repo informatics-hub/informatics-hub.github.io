@@ -1,4 +1,4 @@
-// 홈 대시보드: 등록 집계(Apps Script), 수업자료(/hub/catalog.json), 회원 학교 정보 교육과정(/school-calendar/data/profiles/info.json)
+// 홈: 선생님 대시보드, 에이전트 안내·방명록(/hub/guestbook.json), 회원 현황. 등록 집계(Apps Script), 수업자료(/hub/catalog.json), 회원 학교 정보 교육과정(/school-calendar/data/profiles/info.json)
 (function () {
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -11,6 +11,11 @@
   const md = (s) => { const [, m, d] = String(s).split("-"); return m ? `${Number(m)}.${Number(d)}` : ""; };
   const pad = (n) => String(n).padStart(4, "0");
 
+
+  // 에이전트 안내 문구와 방명록
+  $("#promptText").textContent = window.AGENT_PROMPT;
+  $("#copyPrompt").onclick = (e) => window.copyText(window.AGENT_PROMPT, e.currentTarget);
+  window.Guestbook.render($("#guestbook"), { limit: 4 });
 
   let me = null;
   try { me = JSON.parse(localStorage.getItem("member") || "null"); } catch (e) { /* 없음 */ }
@@ -39,9 +44,13 @@
         ? rows.map((r) => `<div><span>${esc(short(r.sido))}</span><i><em style="width:${(r.n / max) * 100}%"></em></i><b>${r.n}</b></div>`).join("")
         : `<p class="muted">가입한 선생님의 지역이 여기에 모입니다.</p>`;
       const k = d.kinds || {};
-      $("#kindSplit").textContent = d.total ? `고등학교 ${k["고"] || 0}명 · 중학교 ${k["중"] || 0}명` : "";
+      $("#mT").textContent = `${d.total.toLocaleString()}명`;
+      $("#mS").textContent = `${(d.schools || []).length.toLocaleString()}곳`;
+      $("#mR").textContent = `${rows.length}개 시도`;
+      $("#mK").textContent = `${k["고"] || 0} · ${k["중"] || 0}`;
     } catch (e) {
       $("#sT").textContent = "-"; $("#sS").textContent = "-";
+      ["#mT", "#mS", "#mR", "#mK"].forEach((q) => { $(q).textContent = "-"; });
       $("#recent").innerHTML = `<li class="muted">집계를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</li>`;
       $("#sidoBars").innerHTML = "";
     }

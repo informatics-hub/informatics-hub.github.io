@@ -33,7 +33,7 @@
 
   async function draw(canvas, rec) {
     await fonts();
-    const [pic, tv] = await Promise.all([art(), load("tinkervis.png")]);
+    const [pic, tv] = await Promise.all([art(), load("tinkervis.png?v=fly")]);
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
     const n = Number(rec.no), contrib = rec.type === "contrib", founder = !contrib && n === 0;

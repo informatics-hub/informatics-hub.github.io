@@ -91,6 +91,5 @@
 .gb-intro{margin:4px 0 0;font-size:.92rem;line-height:1.6;color:var(--cc-sub);word-break:keep-all}
 .gb-with{margin:6px 0 0;font-size:.8rem;color:var(--cc-green);font-weight:600}
 .gb-empty{display:flex;gap:12px;align-items:center;padding:14px;border:1px dashed #d9e6cf;border-radius:14px;background:#fbfdf6}
-.gb-empty img{flex:none;width:48px;height:auto}
 .gb-empty p{margin:0;font-size:.9rem;color:var(--cc-sub);line-height:1.6;word-break:keep-all}
 .gb-more{display:block;text-align:right;font-size:.88rem;font-weight:600;color:var(--cc-green)}

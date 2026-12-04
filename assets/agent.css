@@ -46,7 +46,7 @@
   .a-box{padding:14px}
 }
 
-.a-tv{position:absolute;right:-18px;top:14px;width:46px;height:auto;animation:a-fly 4.4s ease-in-out infinite}
+.a-tv{position:absolute;right:-22px;top:6px;width:52px;height:auto;animation:a-fly 4.4s ease-in-out infinite}
 @keyframes a-fly{50%{transform:translate(-5px,-8px) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.a-tv{animation:none}}
 .a-lead{margin:-4px 0 14px;color:var(--cc-sub);line-height:1.7;word-break:keep-all}

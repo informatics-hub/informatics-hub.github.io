@@ -16,14 +16,15 @@
   $("#promptText").textContent = window.AGENT_PROMPT;
   $("#copyPrompt").onclick = (e) => window.copyText(window.AGENT_PROMPT, e.currentTarget);
   window.Guestbook.render($("#guestbook"), { limit: 4 });
+  window.Contributors.render($("#contribList"));
 
   let me = null;
   try { me = JSON.parse(localStorage.getItem("member") || "null"); } catch (e) { /* 없음 */ }
   if (me && me.no != null) {
-    $("#ctaJoin").textContent = `내 가입 카드 보기 · No.${pad(me.no)}`;
+    $("#ctaJoin").textContent = `내 등록 카드 보기 · No.${pad(me.no)}`;
     $("#ctaJoin").href = "#";
     $("#ctaJoin").onclick = (e) => { e.preventDefault(); window.WelcomeCard.open({ ...me, sido: me.joinSido || me.sido, kind: me.joinKind || me.kind }); };
-    $("#ticket").innerHTML = `<small>나의 가입 번호</small><b>No.<span>${pad(me.no)}</span></b>`;
+    $("#ticket").innerHTML = `<small>나의 등록 번호</small><b>No.<span>${pad(me.no)}</span></b>`;
   }
 
   // 등록 집계
@@ -37,12 +38,12 @@
       const rec = d.recent || [];
       $("#recent").innerHTML = rec.length
         ? rec.map(([day, sido, kind], i) => `<li${i === 0 ? ' class="new"' : ""}><i></i><span><b>${esc(short(sido))}</b> ${esc(KIND[kind] || "")} 선생님이 함께했습니다</span><time>${md(day)}</time></li>`).join("")
-        : `<li class="muted">아직 가입한 선생님이 없습니다. 지금 가입하면 첫 번호를 받습니다.</li>`;
+        : `<li class="muted">아직 등록한 선생님이 없습니다. 지금 등록하면 첫 번호를 받습니다.</li>`;
       const rows = [...(d.sido || [])].sort((a, b) => b.n - a.n);
       const max = Math.max(1, ...rows.map((r) => r.n));
       $("#sidoBars").innerHTML = rows.length
         ? rows.map((r) => `<div><span>${esc(short(r.sido))}</span><i><em style="width:${(r.n / max) * 100}%"></em></i><b>${r.n}</b></div>`).join("")
-        : `<p class="muted">가입한 선생님의 지역이 여기에 모입니다.</p>`;
+        : `<p class="muted">등록한 선생님의 지역이 여기에 모입니다.</p>`;
       const k = d.kinds || {};
       $("#mT").textContent = `${d.total.toLocaleString()}명`;
       $("#mS").textContent = `${(d.schools || []).length.toLocaleString()}곳`;

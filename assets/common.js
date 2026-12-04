@@ -1,4 +1,4 @@
-// 공통 머리글: 지금 있는 메뉴 표시, 휴대폰 메뉴 열기, 가입한 기기에서는 '가입하기'를 '내 카드'로 바꾸기.
+// 공통 머리글: 지금 있는 메뉴 표시, 휴대폰 메뉴 열기, 등록한 기기에서는 '등록하기'를 '내 카드'로 바꾸기.
 (function () {
   const top = document.querySelector(".ch-top");
   if (!top) return;
@@ -21,9 +21,9 @@
       const no = String(m.no).padStart(4, "0");
       join.innerHTML = `내 카드 <b>No.${no}</b>`;
       join.href = "/school-calendar/members.html#mycard";
-      join.setAttribute("aria-label", `내 가입 카드 보기, 가입 번호 ${no}`);
+      join.setAttribute("aria-label", `내 등록 카드 보기, 등록 번호 ${no}`);
     } else {
-      join.textContent = "가입하기";
+      join.textContent = "등록하기";
       join.href = "/school-calendar/members.html#reg";
       join.removeAttribute("aria-label");
     }

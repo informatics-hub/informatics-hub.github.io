@@ -1,4 +1,4 @@
-// 가입 축하 카드. 1080×1350(4:5) 캔버스에 그리고, 그 그림을 그대로 미리보기·저장·공유에 사용한다.
+// 등록 축하 카드. 1080×1350(4:5) 캔버스에 그리고, 그 그림을 그대로 미리보기·저장·공유에 사용한다.
 // 사용: WelcomeCard.open({ no: "0027", sido: "서울특별시", kind: "고", sidoRank: 5, kindRank: 18, joined: "2026-12-04" })
 // 카드에는 학교 이름, 임용·전입연도, 모임 코드를 넣지 않는다.
 (function () {
@@ -16,7 +16,7 @@
   const art = () => load("dugeun.png");
   async function fonts() {
     if (!document.fonts) return;
-    try { await Promise.all([800, 750, 700, 600, 500].map((w) => document.fonts.load(f(w, 40), "가입축하No.0123"))); } catch (e) { /* 기본 글꼴로 그린다 */ }
+    try { await Promise.all([800, 750, 700, 600, 500].map((w) => document.fonts.load(f(w, 40), "등록축하No.0123"))); } catch (e) { /* 기본 글꼴로 그린다 */ }
   }
   function text(ctx, s, x, y, font, color, align = "left", ls = 0) {
     ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "alphabetic";
@@ -33,22 +33,22 @@
 
   async function draw(canvas, rec) {
     await fonts();
-    const [pic, tv] = await Promise.all([art(), load("tinkervis.svg")]);
+    const [pic, tv] = await Promise.all([art(), load("tinkervis.png")]);
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
-    const n = Number(rec.no), founder = n === 0;
+    const n = Number(rec.no), contrib = rec.type === "contrib", founder = !contrib && n === 0;
     // 바탕
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.arc(1000, -10, 250, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = C.seed; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(-40, 1330, 190, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     // 머리
     text(ctx, "함께 자라기 커뮤니티", X, 112, f(700, 36), C.ink, "left", -0.5);
-    text(ctx, founder ? "시작 기념" : "가입 기념", R, 110, f(600, 28), C.green, "right");
+    text(ctx, contrib ? "첫 기여 기념" : founder ? "시작 기념" : "등록 기념", R, 110, f(600, 28), C.green, "right");
     // 인사
-    text(ctx, founder ? "커뮤니티의 시작" : "가입을 축하합니다", X, 262, f(800, 70), C.ink, "left", -2);
-    text(ctx, founder ? "함께 자라기를 시작한 운영자입니다." : `선생님은 ${ord(n)}로 함께하셨습니다.`, X, 326, f(500, 37), C.sub, "left", -0.5);
+    text(ctx, contrib ? "첫 기여를 축하합니다" : founder ? "커뮤니티의 시작" : "등록을 축하합니다", X, 262, f(800, 70), C.ink, "left", -2);
+    text(ctx, contrib ? `@${rec.login} 선생님은 ${ord(n)} 기여자입니다.` : founder ? "함께 자라기를 시작한 운영자입니다." : `선생님은 ${ord(n)}로 함께하셨습니다.`, X, 326, f(500, 37), C.sub, "left", -0.5);
     // 번호
-    text(ctx, "가입 번호", X, 438, f(650, 30), C.green);
+    text(ctx, contrib ? "기여자 번호" : "등록 번호", X, 438, f(650, 30), C.green);
     const nw = text(ctx, "No.", X, 610, f(650, 52), C.green);
     text(ctx, String(rec.no).padStart(4, "0"), X + nw + 14, 610, f(800, 190), C.green, "left", -7);
     // 두근이: 뒤에 연두 원, 발밑 그림자, 반짝이
@@ -58,11 +58,11 @@
     if (pic) { const w = 286, h = (pic.height / pic.width) * w; ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, cx - w / 2, cy + 180 - h, w, h); }
     sparkle(ctx, 722, 392, 22, C.leaf2); sparkle(ctx, 1030, 600, 11, C.leaf2); sparkle(ctx, 700, 620, 10, "#e8a87c");
     // 팅커비스: 두근이 오른쪽 위에 떠 있다
-    if (tv) ctx.drawImage(tv, 916, 250, 150, 150);
+    if (tv) { const tw = 132, th = (tv.height / tv.width) * tw; ctx.drawImage(tv, 1068 - tw, 392 - th, tw, th); }
     // 순서
     const gap = 20, bw = (R - X - gap) / 2;
     const sido = rec.sido || "";
-    const rows = founder
+    const rows = contrib ? [["첫 기여", dot(rec.first)], ["기여한 곳", rec.where || "커뮤니티"]] : founder
       ? [["역할", "운영자"], ["함께하는 지역", sido]]
       : [[`${sido}에서`, ord(rec.sidoRank || 1)], [`전국 ${KIND[rec.kind] || "학교"} 선생님 중`, ord(rec.kindRank || 1)]];
     rows.forEach(([a, b], i) => {
@@ -78,7 +78,7 @@
     text(ctx, "앞으로도 많은 기여 부탁드릴게요", X, 1120, f(700, 37), C.ink, "left", -0.6);
     // 바닥
     ctx.fillStyle = C.line; ctx.fillRect(X, 1206, R - X, 2);
-    text(ctx, `가입일 ${dot(rec.joined)}`, X, 1262, f(600, 27), C.sub);
+    text(ctx, contrib ? `첫 기여일 ${dot(rec.first)}` : `등록일 ${dot(rec.joined)}`, X, 1262, f(600, 27), C.sub);
     text(ctx, "informatic-hub.github.io", R, 1262, f(650, 27), C.green, "right");
     return canvas;
   }
@@ -104,12 +104,13 @@
   }
 
   async function open(rec, opts = {}) {
-    const el = shell(), no = String(rec.no).padStart(4, "0"), founder = Number(rec.no) === 0;
-    el.querySelector("#wcTitle").textContent = opts.fresh ? (founder ? "커뮤니티를 열었습니다" : "가입을 축하합니다") : "내 가입 카드";
+    const el = shell(), no = String(rec.no).padStart(4, "0"), contrib = rec.type === "contrib", founder = !contrib && Number(rec.no) === 0;
+    el.querySelector("#wcTitle").textContent = contrib ? "첫 기여를 축하합니다" : opts.fresh ? (founder ? "커뮤니티를 열었습니다" : "등록을 축하합니다") : "내 등록 카드";
     el.querySelector(".wc-head p").textContent = opts.fresh ? "이 카드를 저장해서 다른 선생님께 자랑해 주세요." : "언제든 다시 저장하고 공유할 수 있습니다.";
-    el.querySelector(".wc-note").innerHTML = `등록 내용을 고칠 때 필요한 가입 번호는 <b>${no}</b>입니다. 카드를 저장해 두면 번호를 잊지 않습니다.`;
+    el.querySelector(".wc-note").innerHTML = contrib ? "GitHub 기여 기록으로 만든 카드입니다. 기여자 번호는 처음 기여한 순서입니다."
+      : `등록 내용을 고칠 때는 등록 번호 <b>${no}</b>와 등록한 학교 이름이 필요합니다. 카드를 저장해 두면 번호를 잊지 않습니다.`;
     const im = el.querySelector(".wc-img");
-    im.alt = founder ? `함께 자라기 커뮤니티 가입 번호 ${no}, 커뮤니티의 시작` : `함께 자라기 커뮤니티 가입 번호 ${no}, ${rec.sido}에서 ${ord(rec.sidoRank)}, 전국 ${KIND[rec.kind] || ""} 선생님 중 ${ord(rec.kindRank)}`;
+    im.alt = contrib ? `함께 자라기 커뮤니티 첫 기여 카드, ${rec.login} 선생님, ${ord(Number(rec.no))} 기여자` : founder ? `함께 자라기 커뮤니티 등록 번호 ${no}, 커뮤니티의 시작` : `함께 자라기 커뮤니티 등록 번호 ${no}, ${rec.sido}에서 ${ord(rec.sidoRank)}, 전국 ${KIND[rec.kind] || ""} 선생님 중 ${ord(rec.kindRank)}`;
     im.removeAttribute("src");
     el.hidden = false; document.documentElement.style.overflow = "hidden";
     const save = el.querySelector(".wc-save"), share = el.querySelector(".wc-share"), openA = el.querySelector(".wc-open");
@@ -117,7 +118,7 @@
     const cv = await draw(document.createElement("canvas"), rec);
     im.src = cv.toDataURL("image/png");
     const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
-    const name = `함께자라기-No${no}.png`;
+    const name = contrib ? `함께자라기-첫기여-${rec.login}.png` : `함께자라기-No${no}.png`;
     const file = new File([blob], name, { type: "image/png" });
     const url = URL.createObjectURL(blob);
     // 아이폰·아이패드는 파일 내려받기가 사진 앱으로 가지 않으므로 공유 창의 '이미지 저장'을 사용한다

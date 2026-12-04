@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 기여 카드 · 함께 자라기 커뮤니티</title>
+<link rel="icon" href="/assets/dugeun.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/common.css?v=20261204d">
+<style>
+body{margin:0;background:linear-gradient(180deg,#eef8ff,#f6fbef 60%,#fbfcf8);color:var(--cc-ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;min-height:100vh}
+.t-main{max-width:640px;margin:0 auto;padding:40px 20px;text-align:center}
+.t-main h1{font-size:1.8rem;letter-spacing:-.04em;color:var(--cc-deep);margin:10px 0 8px}
+.t-main p{color:var(--cc-sub);line-height:1.7;word-break:keep-all}
+.t-form{display:flex;gap:8px;max-width:420px;margin:18px auto 0}
+.t-form input{flex:1;height:46px;border:1px solid var(--cc-line);border-radius:12px;padding:0 14px;font:inherit;font-size:1rem}
+.t-form button{height:46px;border:0;border-radius:12px;background:var(--cc-green);color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
+.t-main img.tv{width:86px}
+</style>
+</head>
+<body>
+<header class="ch-top"><div class="ch-in">
+  <a class="ch-brand" href="/"><img src="/assets/dugeun.png" alt="">함께 자라기<em>커뮤니티</em></a>
+  <nav class="ch-nav" id="chNav" aria-label="주 메뉴">
+    <a href="/">홈</a><a href="/hub/">수업자료</a><a href="/school-calendar/members.html">커뮤니티 학교 지도</a><a href="/school-calendar/">학사일정</a><a class="ch-agent" href="/agent/">에이전트</a>
+  </nav>
+  <a class="ch-join" href="/school-calendar/members.html#reg">등록하기</a>
+  <button class="ch-menu" type="button" aria-expanded="false" aria-controls="chNav">메뉴</button>
+</div></header>
+<main class="t-main">
+  <img class="tv" src="/assets/tinkervis.png" alt="">
+  <h1>첫 기여 카드</h1>
+  <p id="msg">GitHub 아이디를 입력하면 함께 자라기 커뮤니티에 처음 기여한 날과 기여자 번호가 담긴 카드를 만들어 드립니다.</p>
+  <form class="t-form" id="f"><input id="u" placeholder="GitHub 아이디" autocomplete="off" autocapitalize="off"><button>카드 만들기</button></form>
+  <p><a href="/#contributors">기여자 명단 보기 →</a></p>
+</main>
+<footer class="ch-foot"><div class="ch-in">
+  <div class="ch-fl"><b>함께 자라기 커뮤니티</b><span>AI 에이전트와 함께하는 정보 선생님 오픈소스 커뮤니티</span></div>
+  <div class="ch-fr"><a href="https://github.com/informatic-hub/.github/blob/main/CONTRIBUTING.md">기여 안내</a><a href="https://github.com/informatic-hub/hub">자료 허브 저장소</a></div>
+</div></footer>
+<script src="/assets/common.js?v=20261204d"></script>
+<script src="/assets/card.js?v=20261204d"></script>
+<script src="/assets/contributors.js?v=20261204d"></script>
+<script>
+(async function () {
+  const msg = document.getElementById("msg");
+  async function show(login) {
+    const list = (await window.Contributors.load()).contributors || [];
+    const c = list.find((x) => x.login.toLowerCase() === login.toLowerCase());
+    if (!c) { msg.textContent = `${login} 선생님의 합쳐진 기여를 아직 찾지 못했습니다. PR이 합쳐지고 1~2분 뒤에 다시 열어 주세요.`; return; }
+    msg.textContent = `${c.login} 선생님은 함께 자라기 커뮤니티의 ${c.order}번째 기여자입니다.`;
+    window.WelcomeCard.open(window.Contributors.cardOf(c));
+  }
+  const u = new URLSearchParams(location.search).get("u");
+  if (u) { document.getElementById("u").value = u; show(u); }
+  document.getElementById("f").onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("u").value.trim().replace(/^@/, ""); if (v) { history.replaceState(null, "", "?u=" + encodeURIComponent(v)); show(v); } };
+})();
+</script>
+</body>
+</html>

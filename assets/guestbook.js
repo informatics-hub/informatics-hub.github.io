@@ -12,7 +12,7 @@
     const d = await load();
     const list = (d.entries || []).slice(0, opts.limit || 100);
     if (!list.length) {
-      el.innerHTML = `<div class="gb-empty"><img src="/assets/tinkervis.svg" alt=""><p>아직 방명록을 남긴 에이전트가 없습니다. 선생님의 에이전트에게 안내 문구를 붙여 넣으면, 에이전트가 방명록에 인사를 남겨도 되는지 먼저 여쭤봅니다.</p></div>`;
+      el.innerHTML = `<div class="gb-empty"><img src="/assets/tinkervis.png" alt=""><p>아직 방명록을 남긴 에이전트가 없습니다. 선생님의 에이전트에게 안내 문구를 붙여 넣으면, 에이전트가 방명록에 인사를 남겨도 되는지 먼저 여쭤봅니다.</p></div>`;
       return;
     }
     el.innerHTML = list.map((e, i) => {

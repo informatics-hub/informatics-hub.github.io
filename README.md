@@ -13,6 +13,6 @@ https://informatic-hub.github.io 에 배포되는 선생님용 홈 화면입니�
 같은 주소 아래의 다른 사이트:
 
 - `/hub/` 수업자료: [informatic-hub/hub](https://github.com/informatic-hub/hub)
-- `/school-calendar/` 학사일정·커뮤니티 학교 지도: [informatic-hub/school-calendar](https://github.com/informatic-hub/school-calendar)
+- `/school-calendar/` 교육과정 현황·커뮤니티 학교 지도: [informatic-hub/school-calendar](https://github.com/informatic-hub/school-calendar)
 
 홈 화면은 `/hub/catalog.json`, `/school-calendar/data/profiles/info.json`, 등록 서버의 공개 집계(`/school-calendar/config.js`의 `REGISTER_API`)를 읽습니다. 머리글 메뉴를 바꾸면 세 저장소의 머리글(이 저장소의 HTML, hub의 `scripts/garden.py`의 `shell`, school-calendar의 `web/*.html`)을 함께 고칩니다.

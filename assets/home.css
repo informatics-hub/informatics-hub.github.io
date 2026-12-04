@@ -139,6 +139,7 @@ body{background:var(--cc-bg);color:var(--cc-ink)}
   .h-stats b{font-size:1.6rem}
   .h-row,.h-row.wide{grid-template-columns:1fr}
   .h-row.agent{grid-template-columns:1fr}
+  .h-sec{scroll-margin-top:112px}
   .h-jump{grid-template-columns:1fr;margin-top:-16px;gap:8px}
   .h-jump a{padding:11px 14px}
   .h-tiles{grid-template-columns:1fr 1fr}

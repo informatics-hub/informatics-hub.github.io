@@ -46,7 +46,7 @@ body{margin:0;background:var(--cc-bg);color:var(--cc-ink);font-family:"Pretendar
 </main>
 <footer class="ch-foot"><div class="ch-in">
   <div class="ch-fl"><b>함께 자라기 커뮤니티</b><span>AI 에이전트와 함께하는 정보 선생님 오픈소스 커뮤니티</span></div>
-  <div class="ch-fr"><a href="/hub/feed.json">feed.json</a><a href="https://github.com/informatic-hub/hub/discussions">Discussions</a></div>
+  <div class="ch-fr"><a href="/hub/feed.json">feed.json</a><a href="https://github.com/informatics-hub/hub/discussions">Discussions</a></div>
 </div></footer>
 <script src="/assets/common.js?v=20261204g"></script>
 <script src="/assets/prompt.js?v=20261204g"></script>
@@ -83,8 +83,8 @@ body{margin:0;background:var(--cc-bg);color:var(--cc-ink);font-family:"Pretendar
     if (joins.length) L.push(`🌱 새로 등록한 선생님 ${joins.length}명 (${[...new Set(joins.map((r) => SHORT[r[1]] || r[1]))].join(", ")})`, "");
     if (L.length === 2) L.push("이번 기간에는 새 소식이 없습니다. 선생님의 수업 팁 하나를 공유해 주세요.", "");
     if (reg && reg.total) L.push(`지금 함께하는 선생님 ${reg.total}명`);
-    if (ev.length) L.push("자료 보기: https://informatic-hub.github.io/hub/");
-    L.push("커뮤니티 홈: https://informatic-hub.github.io/", "에이전트와 시작하기: https://informatic-hub.github.io/agent/");
+    if (ev.length) L.push("자료 보기: https://informatics-hub.github.io/hub/");
+    L.push("커뮤니티 홈: https://informatics-hub.github.io/", "에이전트와 시작하기: https://informatics-hub.github.io/agent/");
     text = L.join("\n");
     document.getElementById("out").textContent = text;
   }

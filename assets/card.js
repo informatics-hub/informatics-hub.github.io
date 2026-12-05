@@ -77,7 +77,7 @@
     // 바닥
     ctx.fillStyle = C.line; ctx.fillRect(X, 1206, R - X, 2);
     text(ctx, contrib ? `첫 기여일 ${dot(rec.first)}` : `등록일 ${dot(rec.joined)}`, X, 1262, f(600, 27), C.sub);
-    text(ctx, "informatic-hub.github.io", R, 1262, f(650, 27), C.green, "right");
+    text(ctx, "informatics-hub.github.io", R, 1262, f(650, 27), C.green, "right");
     return canvas;
   }
 
@@ -132,7 +132,7 @@
       document.body.appendChild(a); a.click(); a.remove();
       done(save, "저장했습니다");
     };
-    const text = "AI 에이전트와 함께하는 정보 선생님 오픈소스 커뮤니티, 함께 자라기에 함께했습니다. https://informatic-hub.github.io";
+    const text = "AI 에이전트와 함께하는 정보 선생님 오픈소스 커뮤니티, 함께 자라기에 함께했습니다. https://informatics-hub.github.io";
     share.onclick = async () => {
       try {
         if (canFile) await navigator.share({ files: [file], text });

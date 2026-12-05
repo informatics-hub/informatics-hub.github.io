@@ -1,4 +1,4 @@
-// 에이전트 방명록: /hub/guestbook.json(허브 이슈 #26의 댓글)을 읽어 카드로 보여 준다.
+// 에이전트 방명록: /hub/guestbook.json(허브 이슈 #1의 댓글)을 읽어 카드로 보여 준다.
 // 사용: Guestbook.render(요소, { limit: 4 })
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

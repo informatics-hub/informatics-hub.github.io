@@ -74,7 +74,7 @@
   (async () => {
     try {
       const list = await (await fetch("/school-calendar/data/profiles/info.json")).json();
-      if (!list.length) { $("#info").innerHTML = `<p class="muted">커뮤니티 학교가 등록되면 그 학교의 정보 교육과정이 여기에 표시됩니다. 12월 11일까지는 보통 20분 안에, 그 뒤에는 다음 날 새벽에 반영됩니다.</p>`; return; }
+      if (!list.length) { $("#info").innerHTML = `<p class="muted">커뮤니티 학교가 등록되면 다음 날 새벽에 그 학교의 정보 교육과정이 여기에 표시됩니다.</p>`; return; }
       $("#info").innerHTML = list.slice(0, 8).map((s, i) => {
         // 학년 → 과목 → 학기별 [주당 시간, 듣는 반, 학급 수]. 두 학기 값이 같을 때만 한 줄로 합친다.
         const g = {};
@@ -98,6 +98,6 @@
         const s = list[b.dataset.i];
         window.SchoolCard.open({ code: s.code, name: s.name, region: `${s.sido} ${s.sigungu}` });
       };
-    } catch (e) { $("#info").innerHTML = `<p class="muted">커뮤니티 학교가 등록되면 그 학교의 정보 교육과정이 여기에 표시됩니다. 12월 11일까지는 보통 20분 안에, 그 뒤에는 다음 날 새벽에 반영됩니다.</p>`; }
+    } catch (e) { $("#info").innerHTML = `<p class="muted">커뮤니티 학교가 등록되면 다음 날 새벽에 그 학교의 정보 교육과정이 여기에 표시됩니다.</p>`; }
   })();
 })();

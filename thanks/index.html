@@ -12,9 +12,6 @@ body{margin:0;background:linear-gradient(180deg,#eef8ff,#f6fbef 60%,#fbfcf8);col
 .t-main{max-width:640px;margin:0 auto;padding:40px 20px;text-align:center}
 .t-main h1{font-size:1.8rem;letter-spacing:-.04em;color:var(--cc-deep);margin:10px 0 8px}
 .t-main p{color:var(--cc-sub);line-height:1.7;word-break:keep-all}
-.t-form{display:flex;gap:8px;max-width:420px;margin:18px auto 0}
-.t-form input{flex:1;height:46px;border:1px solid var(--cc-line);border-radius:12px;padding:0 14px;font:inherit;font-size:1rem}
-.t-form button{height:46px;border:0;border-radius:12px;background:var(--cc-green);color:#fff;font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -28,8 +25,7 @@ body{margin:0;background:linear-gradient(180deg,#eef8ff,#f6fbef 60%,#fbfcf8);col
 </div></header>
 <main class="t-main">
   <h1>첫 기여 카드</h1>
-  <p id="msg">GitHub 아이디를 입력하면 함께 자라기 커뮤니티에 처음 기여한 날과 기여자 번호가 담긴 카드를 만들어 드립니다.</p>
-  <form class="t-form" id="f"><input id="u" placeholder="GitHub 아이디" autocomplete="off" autocapitalize="off"><button>카드 만들기</button></form>
+  <p>홈페이지에서는 첫 기여 카드를 만들지 않습니다. 카드가 준비된 경우에는 기여하신 GitHub PR의 댓글에서 이미지 링크를 확인하실 수 있습니다.</p>
   <p><a href="/#contributors">기여자 명단 보기 →</a></p>
 </main>
 <footer class="ch-foot"><div class="ch-in">
@@ -37,22 +33,5 @@ body{margin:0;background:linear-gradient(180deg,#eef8ff,#f6fbef 60%,#fbfcf8);col
   <div class="ch-fr"><a href="https://github.com/informatics-hub/.github/blob/main/CONTRIBUTING.md">기여 안내</a><a href="https://github.com/informatics-hub/hub">자료 허브 저장소</a></div>
 </div></footer>
 <script src="/assets/common.js?v=20261204g"></script>
-<script src="/assets/card.js?v=20261204g"></script>
-<script src="/assets/contributors.js?v=20261204g"></script>
-<script>
-(async function () {
-  const msg = document.getElementById("msg");
-  async function show(login) {
-    const list = (await window.Contributors.load()).contributors || [];
-    const c = list.find((x) => x.login.toLowerCase() === login.toLowerCase());
-    if (!c) { msg.textContent = `${login} 선생님의 합쳐진 기여를 아직 찾지 못했습니다. PR이 합쳐지고 1~2분 뒤에 다시 열어 주세요.`; return; }
-    msg.textContent = `${c.login} 선생님은 함께 자라기 커뮤니티의 ${c.order}번째 기여자입니다.`;
-    window.WelcomeCard.open(window.Contributors.cardOf(c));
-  }
-  const u = new URLSearchParams(location.search).get("u");
-  if (u) { document.getElementById("u").value = u; show(u); }
-  document.getElementById("f").onsubmit = (e) => { e.preventDefault(); const v = document.getElementById("u").value.trim().replace(/^@/, ""); if (v) { history.replaceState(null, "", "?u=" + encodeURIComponent(v)); show(v); } };
-})();
-</script>
 </body>
 </html>
